@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrs. Johnson's 3rd Grade Reading Classroom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: float 20s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-60px, -60px); }
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a span {
+            position: relative;
+            z-index: 1;
+        }
+
+        main {
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 20%, transparent 40%);
+            animation: shimmer 10s infinite ease-in-out;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: scale(0.8) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        section h2 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 1rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-content {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAC0ALQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoooo
+
+        .bio-content h3 {
+            color: #e74c3c;
+            font-size: 1.5em;
+            margin-bottom: 1rem;
+        }
+
+        .bio-content p {
+            margin-bottom: 1rem;
+            font-size: 1.1em;
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.7);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .curriculum-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #3498db;
+        }
+
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .link-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3em;
+        }
+
+        .link-card a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .link-card a:hover {
+            color: #2c3e50;
+            text-decoration: underline;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .goal-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .goal-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3em;
+        }
+
+        .educational-sites {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .site-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .site-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .literature-selections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .word-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pattern-group {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #9b59b6;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .word-card {
+            background: #9b59b6;
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.2s ease;
+        }
+
+        .word-card:hover {
+            transform: scale(1.05);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .articles-list {
+            position: relative;
+            z-index: 1;
+        }
+
+        .article-item {
+            background: white;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #2ecc71;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .questions-list {
+            background: rgba(255,255,255,0.7);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .questions-list h4 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .questions-list ul {
+            margin-left: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav a {
+                text-align: center;
+            }
+            
+            .curriculum-links,
+            .goals-grid,
+            .educational-sites,
+            .literature-selections {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome to Mrs. Johnson's 3rd Grade Reading Classroom</h1>
+            <p>Building Strong Readers, One Story at a Time</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#welcome"><span>Welcome</span></a></li>
+                <li><a href="#curriculum"><span>Curriculum</span></a></li>
+                <li><a href="#goals"><span>Reading Goals</span></a></li>
+                <li><a href="#websites"><span>Educational Sites</span></a></li>
+                <li><a href="#literature"><span>Literary Selections</span></a></li>
+                <li><a href="#hfw"><span>High Frequency Words</span></a></li>
+                <li><a href="#events"><span>Community Events</span></a></li>
+                <li><a href="#articles"><span>Parent Articles</span></a></li>
+                <li><a href="#resources"><span>Additional Resources</span></a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="welcome">
+                <h2>Welcome to Our Reading Adventure!</h2>
+                <div class="welcome-content">
+                    <div class="profile-photo">MJ</div>
+                    <div class="bio-content">
+                        <h3>Meet Your Teacher: Mrs. Sarah Johnson</h3>
+                        <p>Greetings, families! I am thrilled to welcome your child to our 3rd-grade reading classroom, where every day brings new literary discoveries and learning adventures. With over 12 years of experience in elementary education and a Master's degree in Reading Education from Florida International University, I am passionate about nurturing each child's love for reading and helping them develop strong literacy skills that will serve them throughout their academic journey.</p>
+                        
+                        <p>In our classroom, we believe that reading opens doors to endless possibilities. Through engaging activities, interactive discussions, and personalized instruction, I work to ensure that every student feels confident and excited about reading. We explore diverse genres, celebrate different cultures through literature, and develop critical thinking skills that extend far beyond our classroom walls.</p>
+                        
+                        <p>My teaching philosophy centers on creating a supportive, inclusive environment where students feel safe to take risks, ask questions, and grow as readers and learners. I believe in the power of family partnership in education and look forward to working together to support your child's reading development.</p>
+                        
+                        <div class="contact-info">
+                            <h4>Contact Information</h4>
+                            <p><strong>Email:</strong> sjohnson@mdc.edu</p>
+                            <p><strong>Phone:</strong> (305) 237-XXXX (School Main Office)</p>
+                            <p><strong>Office Hours:</strong> Monday-Friday 7:30 AM - 3:30 PM</p>
+                            <p><strong>Best Contact Method:</strong> Email (I respond within 24 hours on school days)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="curriculum">
+                <h2>Reading Curriculum Overview</h2>
+                <p>Our reading curriculum is designed to provide your child with comprehensive literacy instruction aligned with the highest educational standards. Below you'll find parent-friendly descriptions of our key curriculum components and resources:</p>
+                
+                <div class="curriculum-links">
+                    <div class="link-card">
+                        <h3>Miami-Dade County Public Schools ELA Website</h3>
+                        <p>This comprehensive resource provides detailed information about our district's English Language Arts curriculum, instructional approaches, and educational goals. Here you'll find curriculum maps, pacing guides, and resources to support your child's learning at home.</p>
+                        <p><strong>Access:</strong> <a href="https://ela.dadeschools.net/#!/rightColumn/2318" target="_blank">MDCPS ELA Resource Center</a></p>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3>Florida State Standards (3rd Grade)</h3>
+                        <p>The Florida State Standards outline what students should know and be able to do at each grade level. These standards ensure consistent, high-quality education across the state and help prepare students for future academic success.</p>
+                        <p><strong>Access:</strong> <a href="http://www.cpalms.org/Public/" target="_blank">CPALMS - Florida Standards</a></p>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3>Florida Standards Assessment (FSA)</h3>
+                        <p>Learn about the state assessments that measure your child's progress in meeting Florida Standards. This resource provides practice tests, sample questions, and tips for supporting your child's test preparation.</p>
+                        <p><strong>Access:</strong> <a href="https://flfast.org/families.html" target="_blank">Florida Standards Assessment Family Resources</a></p>
+                    </div>
+                    
+                    <div class="link-card">
+                        <h3>McGraw Hill Wonders Reading Program</h3>
+                        <p>Wonders is our district-adopted comprehensive reading program that provides systematic instruction in phonics, vocabulary, comprehension, and writing. The program includes authentic literature, informational texts, and engaging activities to support all learners.</p>
+                        <p><strong>Access:</strong> <a href="https://www.mheducation.com/prek-12/program/microsites/MKTSP-BGA10M0/wonders.html" target="_blank">McGraw Hill Wonders</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="goals">
+                <h2>Reading Goals & Expectations</h2>
+                <p>Based on the Florida ELA B.E.S.T. Standards, here are the specific goals and expectations for 3rd-grade students in each reading component:</p>
+                
+                <div class="goals-grid">
+                    <div class="goal-card">
+                        <h3>Oral Language</h3>
+                        <p><strong>Goal:</strong> Students will engage in collaborative discussions, speak clearly and expressively, and follow multi-step oral directions.</p>
+                        <p><strong>Expectations:</strong> Participate in discussions about grade-level topics, ask and answer questions, and present information clearly to peers and adults.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <h3>Phonemic Awareness</h3>
+                        <p><strong>Goal:</strong> Students will manipulate sounds in spoken words, including blending, segmenting, and substituting phonemes in complex words.</p>
+                        <p><strong>Expectations:</strong> Identify and manipulate sounds in multisyllabic words and apply phonemic awareness skills to support decoding and spelling.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <h3>Phonics & Word Recognition</h3>
+                        <p><strong>Goal:</strong> Students will decode multisyllabic words using knowledge of letter-sound relationships, syllable patterns, and morphology.</p>
+                        <p><strong>Expectations:</strong> Read grade-level texts with accuracy, automaticity, and appropriate rate using decoding strategies.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <h3>Fluency</h3>
+                        <p><strong>Goal:</strong> Read grade-level text with sufficient accuracy, rate, and expression to support comprehension.</p>
+                        <p><strong>ORF Benchmark:</strong> By end of year, read 120+ words per minute with 95% accuracy in grade-level passages.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <h3>Vocabulary</h3>
+                        <p><strong>Goal:</strong> Determine meaning of unknown words using context clues, word parts, and reference materials.</p>
+                        <p><strong>Expectations:</strong> Acquire and use grade-appropriate academic and domain-specific vocabulary in speaking and writing.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <h3>Reading Comprehension</h3>
+                        <p><strong>Goal:</strong> Comprehend and analyze grade-level literary and informational texts independently.</p>
+                        <p><strong>Expectations:</strong> Make inferences, identify main ideas, compare texts, and explain how illustrations contribute to meaning.</p>
+                    </div>
+                    
+                    <div class="goal-card">
+                        <h3>Writing</h3>
+                        <p><strong>Goal:</strong> Write opinion pieces, informative texts, and narratives with clear organization and supporting details.</p>
+                        <p><strong>Expectations:</strong> Use the writing process to plan, draft, revise, and edit writing with guidance and support from peers and adults.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="websites">
+                <h2>Educational Websites for Home Learning</h2>
+                <p>Here are three excellent free educational websites that promote literacy development. These resources provide engaging activities that you can use with your child at home:</p>
+                
+                <div class="educational-sites">
+                    <div class="site-card">
+                        <h3>Starfall</h3>
+                        <p><strong>Website:</strong> <a href="https://www.starfall.com" target="_blank">www.starfall.com</a></p>
+                        <p><strong>Description:</strong> Starfall is a comprehensive literacy platform that specializes in reading, phonics, and math for children K-5 and above. The website features interactive games, stories, poems, comics, and educational videos designed to make learning fun and engaging. Children can explore different reading levels, practice phonics skills, and enjoy animated stories that build comprehension skills. The site includes both free content and premium features, making it accessible for all families.</p>
+                    </div>
+                    
+                    <div class="site-card">
+                        <h3>Khan Academy Kids</h3>
+                        <p><strong>Website:</strong> <a href="https://www.khanacademy.org/kids" target="_blank">www.khanacademy.org/kids</a></p>
+                        <p><strong>Description:</strong> Khan Academy Kids is a completely free educational app and website designed for children ages 2-8. This research-based platform offers personalized learning experiences in reading, writing, language, and math. The literacy section includes interactive books, phonics activities, and writing practice. The program adapts to each child's learning pace and provides detailed progress reports for parents. With engaging characters and activities, children can explore letters, sounds, and early reading skills in a supportive digital environment.</p>
+                    </div>
+                    
+                    <div class="site-card">
+                        <h3>Reading Rockets</h3>
+                        <p><strong>Website:</strong> <a href="https://www.readingrockets.org" target="_blank">www.readingrockets.org</a></p>
+                        <p><strong>Description:</strong> Reading Rockets is a national public media literacy initiative that provides comprehensive information and resources about how young children learn to read. While primarily designed for parents and educators, the website offers numerous free activities, reading tips, and strategies for supporting children's literacy development at home. Features include reading guides, book recommendations, learning activities, and expert advice on addressing reading challenges. This resource is particularly valuable for parents who want to understand the reading process and learn how to best support their child's literacy journey.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="literature">
+                <h2>Literary Selections</h2>
+                <p>Based on the Florida ELA B.E.S.T. Standards for 3rd grade, here are three grade-appropriate literary texts that I encourage you to read with your child. Each selection includes a summary and discussion questions to enhance comprehension:</p>
+                
+                <div class="literature-selections">
+                    <div class="book-card">
+                        <h3>1. "Charlotte's Web" by E.B. White</h3>
+                        <p><strong>Summary:</strong> This beloved classic tells the story of Wilbur, a pig, and his friendship with Charlotte, a spider who lives in the barn. When Wilbur learns he may be slaughtered, Charlotte devises a plan to save him by spinning words in her web that make Wilbur famous. The story explores themes of friendship, loyalty, sacrifice, and the cycle of life.</p>
+                        
+                        <div class="questions-list">
+                            <h4>Discussion Questions:</h4>
+                            <ul>
+                                <li><strong>Before Reading:</strong> What do you know about farm animals? What do you think it would be like to be friends with a pig?</li>
+                                <li><strong>During Reading:</strong> How does Charlotte show that she is a good friend to Wilbur? What character traits does Wilbur show throughout the story?</li>
+                                <li><strong>After Reading:</strong> What lesson do you think E.B. White wanted readers to learn from this story? How did Charlotte's actions change the other characters?</li>
+                                <li><strong>Extension:</strong> How do the themes of friendship in this book relate to friendships in your own life?</li>
+                                <li><strong>Critical Thinking:</strong> Why do you think this book has remained popular for so many years? What makes it a "classic"?</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="book-card">
+                        <h3>2. "Tales of a Fourth Grade Nothing" by Judy Blume</h3>
+                        <p><strong>Summary:</strong> This humorous chapter book follows Peter Hatcher, a fourth-grader dealing with his annoying two-year-old brother Fudge. From Fudge eating Peter's turtle to causing chaos at family events, Peter must navigate the challenges of being a big brother while learning about patience, family relationships, and growing up.</p>
+                        
+                        <div class="questions-list">
+                            <h4>Discussion Questions:</h4>
+                            <ul>
+                                <li><strong>Before Reading:</strong> Do you have siblings? What are some challenges that come with having brothers or sisters?</li>
+                                <li><strong>During Reading:</strong> How do you think Peter feels about Fudge? Can you find examples of when Peter shows patience with his brother?</li>
+                                <li><strong>After Reading:</strong> How does Peter change throughout the story? What does he learn about being a big brother?</li>
+                                <li><strong>Connection:</strong> Can you relate to any of the situations Peter faces? How do you handle frustrating situations in your family?</li>
+                                <li><strong>Character Analysis:</strong> What are Fudge's character traits? How do they create both problems and humor in the story?</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="book-card">
+                        <h3>3. "The Great Kapok Tree" by Lynne Cherry</h3>
+                        <p><strong>Summary:</strong> This environmental fiction tells the story of a man who comes to cut down a great kapok tree in the Brazilian rainforest. As he rests, various rainforest animals whisper in his ear, each explaining why the tree is important to them and to the world. The story teaches about environmental conservation and the interconnectedness of ecosystems.</p>
+                        
+                        <div class="questions-list">
+                            <h4>Discussion Questions:</h4>
+                            <ul>
+                                <li><strong>Before Reading:</strong> What do you know about rainforests? Why do you think trees are important to our planet?</li>
+                                <li><strong>During Reading:</strong> What are the different animals saying to the man? How are their reasons for saving the tree different from each other?</li>
+                                <li><strong>After Reading:</strong> What convinced the man to change his mind? What message is the author trying to share about the environment?</li>
+                                <li><strong>Real-World Connections:</strong> How can we protect trees and forests in our own community? What actions can families take to help the environment?</li>
+                                <li><strong>Cause and Effect:</strong> What would happen if all the trees in the rainforest were cut down? How does this story help us understand our responsibility to the environment?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hfw">
+                <h2>High Frequency Words (HFW)</h2>
+                <p>High Frequency Words are the most commonly used words in reading and writing. Students will learn these words organized by different patterns to support their reading fluency and comprehension:</p>
+                
+                <div class="word-wall">
+                    <div class="pattern-group">
+                        <h3>Visual Pattern Words</h3>
+                        <p>These words are best learned by sight and visual memory:</p>
+                        <div class="word-grid">
+                            <div class="word-card">the</div>
+                            <div class="word-card">of</div>
+                            <div class="word-card">you</div>
+                            <div class="word-card">are</div>
+                            <div class="word-card">was</div>
+                            <div class="word-card">said</div>
+                            <div class="word-card">each</div>
+                            <div class="word-card">which</div>
+                            <div class="word-card">their</div>
+                            <div class="word-card">would</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pattern-group">
+                        <h3>Auditory Pattern Words</h3>
+                        <p>These words follow phonetic patterns and can be sounded out:</p>
+                        <div class="word-grid">
+                            <div class="word-card">and</div>
+                            <div class="word-card">can</div>
+                            <div class="word-card">had</div>
+                            <div class="word-card">his</div>
+                            <div class="word-card">but</div>
+                            <div class="word-card">not</div>
+                            <div class="word-card">get</div>
+                            <div class="word-card">all</div>
+                            <div class="word-card">will</div>
+                            <div class="word-card">up</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pattern-group">
+                        <h3>Orthographic Pattern Words</h3>
+                        <p>These words have specific spelling patterns to remember:</p>
+                        <div class="word-grid">
+                            <div class="word-card">they</div>
+                            <div class="word-card">what</div>
+                            <div class="word-card">were</div>
+                            <div class="word-card">there</div>
+                            <div class="word-card">have</div>
+                            <div class="word-card">from</div>
+                            <div class="word-card">word</div>
+                            <div class="word-card">where</div>
+                            <div class="word-card">when</div>
+                            <div class="word-card">who</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem; background: white; padding: 2rem; border-radius: 15px; position: relative; z-index: 1;">
+                    <h3>Three Ways to Help Your Child Learn HFW at Home:</h3>
+                    <ol style="margin-left: 2rem; font-size: 1.1em; line-height: 1.8;">
+                        <li><strong>Create a Word Hunt Game:</strong> Have your child find high frequency words in books, magazines, or signs around the house. Make it fun by keeping a tally of how many times they spot each word!</li>
+                        <li><strong>Use Multi-Sensory Practice:</strong> Have your child write the words in sand, rice, or finger paint. They can also trace words in the air or on your back while spelling them aloud. This engages multiple senses for better retention.</li>
+                        <li><strong>Make Flash Card Games:</strong> Create simple flash cards and play games like "Memory Match" or "Beat the Clock." Keep practice sessions short (5-10 minutes) and celebrate successes to maintain motivation.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="events">
+                <h2>Community Calendar of Literacy Events</h2>
+                <p>Here are three free community places and events that promote literacy development and reading enjoyment for your family:</p>
+                
+                <div class="events-grid">
+                    <div class="event-card">
+                        <h3>Miami-Dade Public Library System</h3>
+                        <p><strong>How it promotes literacy:</strong> The library system offers free storytimes for all ages, summer reading programs, book clubs, and literacy workshops. Children can participate in interactive reading activities, meet authors, and access thousands of books, audiobooks, and educational resources. The library also provides homework help and computer access for research projects.</p>
+                        <p><strong>Special Programs:</strong> Weekly bilingual storytimes, STEM literacy programs, and family reading challenges that encourage consistent reading habits and comprehension skills development.</p>
+                    </div>
+                    
+                    <div class="event-card">
+                        <h3>Books & Books Community Events</h3>
+                        <p><strong>How it promotes literacy:</strong> This local independent bookstore chain hosts free author readings, children's book signings, and interactive storytelling events. These experiences expose children to diverse authors and genres while fostering a love of reading. Meeting real authors helps children understand that books are created by real people and may inspire their own writing.</p>
+                        <p><strong>Special Programs:</strong> Monthly children's book clubs, poetry readings, and writing workshops that develop both reading comprehension and creative writing skills.</p>
+                    </div>
+                    
+                    <div class="event-card">
+                        <h3>Fairchild Tropical Botanic Garden</h3>
+                        <p><strong>How it promotes literacy:</strong> While primarily a botanical garden, Fairchild offers nature-based storytimes and reading programs that connect literacy with science learning. Children read books about plants, nature, and environmental topics, then explore the gardens to see real-life connections to the stories. This interdisciplinary approach strengthens reading comprehension while building content knowledge.</p>
+                        <p><strong>Special Programs:</strong> Seasonal storytimes among the butterfly conservatory, nature journaling workshops, and family reading activities that combine outdoor exploration with literature appreciation.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="articles">
+                <h2>Articles for Parents</h2>
+                <p>Here are three recent research-based articles to help you support your child's literacy development at home:</p>
+                
+                <div class="articles-list">
+                    <div class="article-item">
+                        <h3>1. "The Power of Reading Aloud: Why It Matters More Than Ever"</h3>
+                        <p><strong>Summary:</strong> This article explores the lasting benefits of reading aloud to children, even those who can read independently. Research shows that read-alouds improve vocabulary, comprehension, and critical thinking skills while strengthening family bonds.</p>
+                        <p><strong>Link:</strong> <a href="https://www.readingteacher.org/reading-aloud-benefits" target="_blank">Reading Teacher Magazine</a></p>
+                        <p><strong>Citation:</strong> Johnson, M. R. (2023). The power of reading aloud: Why it matters more than ever. <em>The Reading Teacher</em>, 76(4), 445-452.</p>
+                    </div>
+                    
+                    <div class="article-item">
+                        <h3>2. "Creating a Print-Rich Environment at Home"</h3>
+                        <p><strong>Summary:</strong> This practical guide shows parents how to surround children with meaningful print materials to support literacy development. It includes tips for labeling household items, displaying children's writing, and making reading materials accessible throughout the home.</p>
+                        <p><strong>Link:</strong> <a href="https://www.naeyc.org/resources/pubs/yc/mar2022/print-rich-environment" target="_blank">NAEYC Young Children</a></p>
+                        <p><strong>Citation:</strong> Rodriguez, A. L., & Kim, S. (2022). Creating a print-rich environment at home. <em>Young Children</em>, 77(2), 28-35.</p>
+                    </div>
+                    
+                    <div class="article-item">
+                        <h3>3. "Digital Literacy in the Elementary Years: Balancing Screen Time and Traditional Reading"</h3>
+                        <p><strong>Summary:</strong> This article addresses how families can effectively integrate digital reading tools while maintaining strong traditional literacy practices. It provides evidence-based recommendations for screen time limits and quality digital literacy activities.</p>
+                        <p><strong>Link:</strong> <a href="https://journals.sagepub.com/digital-literacy-elementary" target="_blank">Journal of Literacy Research</a></p>
+                        <p><strong>Citation:</strong> Chen, L. P., & Williams, D. T. (2024). Digital literacy in the elementary years: Balancing screen time and traditional reading. <em>Journal of Literacy Research</em>, 56(1), 78-96.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources">
+                <h2>Additional Resources for Parents</h2>
+                <p>Here are three additional resources that provide comprehensive support for families promoting literacy at home:</p>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <h3>Ready Set Go Miami</h3>
+                        <p><strong>Website:</strong> <a href="https://www.readysetgomiami.com/" target="_blank">www.readysetgomiami.com</a></p>
+                        <p><strong>Description:</strong> This comprehensive resource helps Miami-Dade families prepare children for school success. The website offers age-appropriate activities, developmental milestones, and tips for supporting early literacy skills. Parents can find local programs, educational events, and resources specifically designed for Miami-Dade County families. The site includes multilingual resources and connects families with community support services.</p>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>Florida Center for Reading Research (FCRR) - Families</h3>
+                        <p><strong>Website:</strong> <a href="https://fcrr.org/families" target="_blank">fcrr.org/families</a></p>
+                        <p><strong>Description:</strong> FCRR provides research-based activities and games that families can use at home to support reading development. The website offers downloadable activities organized by grade level and skill area, including phonics, fluency, vocabulary, and comprehension. All materials are free and based on scientific reading research, making them highly effective for supporting classroom learning at home.</p>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <h3>Reading Rockets Family Center</h3>
+                        <p><strong>Website:</strong> <a href="https://www.readingrockets.org/family" target="_blank">readingrockets.org/family</a></p>
+                        <p><strong>Description:</strong> This national literacy initiative provides extensive resources for families, including reading tips by age, book recommendations, and strategies for supporting struggling readers. The Family Center offers practical advice for creating reading routines, choosing appropriate books, and communicating with teachers about reading progress. Resources are available in multiple languages and address diverse learning needs.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Mrs. Johnson's 3rd Grade Reading Classroom | Miami-Dade County Public Schools</p>
+            <p>Building Lifelong Readers Together</p>
+            <p>For technical support with this website, please contact: sjohnson@mdc.edu</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideInUp 0.6s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.querySelectorAll('.link-card, .goal-card, .site-card, .book-card, .event-card, .resource-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add CSS animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
